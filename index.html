@@ -4138,7 +4138,7 @@
                 
                 return `
                     <div class="group-card${selectedClass}${disabledClass}" ${disabledAttr ? disabledAttr : `onclick="selectGroup('${group.id.replace(/'/g, '\\\'').replace(/"/g, '\\"')}', '${group.name.replace(/'/g, '\\\'').replace(/"/g, '\\"')}')"`}>
-                        <div class="group-name">${groupTypeLabel}${group.name}</div>
+                        <div class="group-name">${group.name}${groupTypeLabel}</div>
                         <div class="group-id">群ID: ${group.id}</div>
                         <div class="checkbox-indicator">✓</div>
                     </div>
@@ -5157,13 +5157,26 @@
             const title = document.getElementById('messageTitle').value.trim();
             const content = document.getElementById('messageContent').value.trim();
             
-            if (!title || !content) {
-                showMessage('请填写消息标题和内容', 'error');
+            if (selectedGroups.length === 0) {
+                showMessage('请选择群组', 'error');
                 return;
             }
             
-            if (selectedGroups.length === 0) {
-                showMessage('请选择群组', 'error');
+            // 检查是否有话题群
+            const hasTopicGroup = selectedGroups.some(g => {
+                const groupTypeNum = typeof g.groupType === 'string' ? parseInt(g.groupType) : g.groupType;
+                return groupTypeNum === 201;
+            });
+            
+            // 验证消息内容
+            if (!content) {
+                showMessage('请填写消息内容', 'error');
+                return;
+            }
+            
+            // 普通群需要标题，话题群标题可选
+            if (!hasTopicGroup && !title) {
+                showMessage('普通群消息需要填写标题', 'error');
                 return;
             }
             
