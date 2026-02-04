@@ -133,14 +133,15 @@
         }
 
         .group-card {
-            background: #f8f9fa;
-            border: 2px solid #e9ecef;
+            background: white;
+            border: 2px solid #dee2e6;
             border-radius: 15px;
             padding: 20px;
             margin: 0;
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
         .group-card:hover {
@@ -151,12 +152,29 @@
 
         .group-card.selected {
             border-color: #667eea;
-            background: #f0f4ff;
+            border-width: 3px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0ff 100%);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
         }
 
         .group-card.multi-selected {
             border-color: #28a745;
-            background: #f0fff4;
+            border-width: 3px;
+            background: linear-gradient(135deg, #f0fff4 0%, #e6ffe8 100%);
+            box-shadow: 0 8px 16px rgba(40, 167, 69, 0.2);
+        }
+
+        .group-card.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: #f8f9fa;
+            border-color: #e9ecef;
+        }
+
+        .group-card.disabled:hover {
+            transform: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border-color: #e9ecef;
         }
 
         .group-name {
@@ -176,25 +194,37 @@
             position: absolute;
             top: 15px;
             right: 15px;
-            width: 20px;
-            height: 20px;
-            border: 2px solid #e9ecef;
-            border-radius: 4px;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
             background: white;
             display: none;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
-            color: #28a745;
+            font-size: 16px;
+            font-weight: bold;
+            color: transparent;
+            transition: all 0.3s ease;
         }
 
+        /* 多选模式：所有群组卡片显示复选框 */
         .multi-mode .checkbox-indicator {
             display: flex;
         }
 
+        /* 多选模式：选中状态显示绿色对勾 */
         .multi-mode .group-card.multi-selected .checkbox-indicator {
             border-color: #28a745;
             background: #28a745;
+            color: white;
+        }
+
+        /* 单选模式：只有选中的卡片显示对勾 */
+        .group-card.selected .checkbox-indicator {
+            display: flex;
+            border-color: #667eea;
+            background: #667eea;
             color: white;
         }
 
@@ -308,6 +338,35 @@
             border-color: #667eea;
             background: #f0f4ff;
             color: #667eea;
+        }
+
+        .markdown-tool-btn {
+            background: white;
+            border: 1px solid #dee2e6;
+            color: #495057;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 32px;
+        }
+
+        .markdown-tool-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            color: #667eea;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+        }
+
+        .markdown-tool-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(102, 126, 234, 0.2);
         }
 
         .button {
@@ -687,16 +746,17 @@
 
         .config-section {
             margin-bottom: 30px;
-            padding: 25px;
+            padding: 30px;
             background: #f8f9fa;
-            border-radius: 15px;
-            border-left: 4px solid #667eea;
+            border-radius: 20px;
+            border: none;
         }
 
         .config-section h3 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-size: 22px;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -710,16 +770,17 @@
 
         .contact-item {
             background: #ffffff;
-            padding: 20px;
+            padding: 24px;
             border-radius: 16px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
+            border: 2px solid rgba(0, 0, 0, 0.06);
             display: flex;
             justify-content: space-between;
             align-items: center;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
             position: relative;
             overflow: hidden;
+            margin-bottom: 16px;
         }
 
         .contact-item::before {
@@ -727,9 +788,9 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
+            width: 4px;
             height: 100%;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -739,15 +800,15 @@
         }
 
         .contact-item:hover {
-            border-color: rgba(99, 102, 241, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15);
+            border-color: rgba(102, 126, 234, 0.3);
+            transform: translateX(4px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.12);
         }
 
         .contact-item.selected {
-            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%);
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.08) 0%, rgba(40, 167, 69, 0.03) 100%);
             border-color: rgba(40, 167, 69, 0.4);
-            box-shadow: 0 8px 30px rgba(40, 167, 69, 0.2);
+            box-shadow: 0 4px 20px rgba(40, 167, 69, 0.15);
         }
 
         .robot-selector {
@@ -908,13 +969,23 @@
 
         .contact-name {
             font-weight: 600;
-            color: #333;
-            margin-bottom: 4px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .contact-id {
-            color: #666;
+            color: #6c757d;
             font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+        
+        .contact-id:last-child {
+            margin-bottom: 0;
         }
 
         .contact-actions {
@@ -923,33 +994,39 @@
         }
 
         .btn-small {
-            padding: 5px 10px !important;
-            font-size: 12px !important;
+            padding: 8px 16px !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
             border: none !important;
-            border-radius: 5px !important;
+            border-radius: 8px !important;
             cursor: pointer !important;
-            transition: all 0.3s ease !important;
-            display: inline-block !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 4px !important;
             text-decoration: none !important;
-            margin: 2px !important;
+            margin: 0 4px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
         }
 
         .btn-edit {
-            background: #17a2b8 !important;
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
             color: white !important;
         }
 
         .btn-edit:hover {
-            background: #138496 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3) !important;
         }
 
         .btn-delete {
-            background: #dc3545 !important;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
             color: white !important;
         }
 
         .btn-delete:hover {
-            background: #c82333 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3) !important;
         }
 
         .btn-add {
@@ -1077,6 +1154,35 @@
             background: #ffc107;
         }
 
+        /* 群组类型标签样式 */
+        .group-type-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+            vertical-align: middle;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .group-type-badge:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        }
+
+        .group-type-badge.normal-group {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .group-type-badge.topic-group {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
         /* 发送模式和配置标签页 */
         .send-mode {
             display: none;
@@ -1155,9 +1261,30 @@
 
                 <!-- 群组管理标签页 -->
                 <div class="config-tab" id="groupsTab">
-                    <div class="config-section">
-                        <h3>📢 群组管理</h3>
-                        <button class="button btn-add btn-small" onclick="showAddGroupModal()">+ 添加群组</button>
+                    <div class="config-section" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                            <h3 style="margin: 0; font-size: 24px; color: #2c3e50;">📢 群组管理</h3>
+                            <select id="groupTypeFilter" class="form-input" style="padding: 10px 16px; width: 160px; margin: 0; border: 2px solid #667eea; font-weight: 500;" onchange="renderGroupsList()">
+                                <option value="all">📋 全部群组</option>
+                                <option value="0">💬 普通群</option>
+                                <option value="201">💭 话题群</option>
+                            </select>
+                        </div>
+                        
+                        <div style="background: white; border-radius: 16px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                                <select id="fetchRobotSelector" class="form-input" style="padding: 12px 16px; flex: 1; min-width: 200px; margin: 0; border: 2px solid #e9ecef; border-radius: 12px; font-size: 15px;" onchange="renderGroupsList()">
+                                    <!-- 机器人选项将动态生成 -->
+                                </select>
+                                <button class="button" onclick="fetchRobotGroups()" style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); padding: 12px 28px; margin: 0; white-space: nowrap; box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);">
+                                    🔄 获取机器人所在群
+                                </button>
+                            </div>
+                            <div class="form-help" style="margin-top: 12px; color: #6c757d; font-size: 14px; line-height: 1.6;">
+                                💡 选择机器人后点击按钮，系统将自动获取该机器人加入的所有群组
+                            </div>
+                        </div>
+                        
                         <div id="groupsList"></div>
                     </div>
                 </div>
@@ -1169,8 +1296,12 @@
 
             <!-- 主功能页面 -->
             <div class="page" id="mainPage">
-                <!-- 设置按钮 -->
-                <div style="position: absolute; top: 50px; right: 50px; z-index: 100;">
+                <!-- 群聊发送内容（直接显示，不需要模式切换） -->
+                <div id="groupContent">
+            <!-- 步骤1: 群组选择 -->
+            <div class="step active" id="step1">
+                <!-- 设置按钮（仅在步骤1显示） -->
+                <div style="position: absolute; top: 20px; right: 20px; z-index: 100;">
                     <button onclick="showConfigPage()" style="
                         width: 44px; 
                         height: 44px; 
@@ -1190,11 +1321,7 @@
                         ⚙️
                     </button>
                 </div>
-
-                <!-- 群聊发送内容（直接显示，不需要模式切换） -->
-                <div id="groupContent">
-            <!-- 步骤1: 群组选择 -->
-            <div class="step active" id="step1">
+                
                 <div class="group-selection">
                     <!-- 机器人选择器 -->
                     <div class="robot-selector" style="margin-bottom: 20px;">
@@ -1222,8 +1349,8 @@
                                 <!-- 群组列表将通过JavaScript动态生成 -->
                     </div>
 
-                    <!-- 已选择群组信息 -->
-                    <div class="selected-groups-info" id="selectedGroupsInfo">
+                    <!-- 已选择群组信息 (隐藏) -->
+                    <div class="selected-groups-info" id="selectedGroupsInfo" style="display: none;">
                         <h4>已选择的群组：</h4>
                         <div class="selected-groups-list" id="selectedGroupsList"></div>
                     </div>
@@ -1239,35 +1366,61 @@
                 <div class="message-editor">
                     <h2 style="margin-bottom: 20px; color: #333;">编辑消息内容</h2>
                     
-                    <div class="form-group">
+                    <div class="form-group" id="messageTitleGroup">
                         <label class="form-label" for="messageTitle">消息标题</label>
-                        <input type="text" id="messageTitle" class="form-input" placeholder="请输入消息标题" value="重要通知">
+                        <input type="text" id="messageTitle" class="form-input" placeholder="请输入消息标题">
                     </div>
 
                     <div class="editor-layout">
                         <div class="editor-left">
                             <div class="form-group">
                                 <label class="form-label" for="messageContent">消息内容</label>
-                                <div class="quick-messages">
-                                    <div class="quick-message-buttons">
-                                    </div>
+                                <textarea id="messageContent" class="form-input form-textarea" placeholder="请输入消息内容，支持Markdown格式..."></textarea>
+                                
+                                <!-- Markdown工具栏 -->
+                                <div style="margin-top: 10px; padding: 12px; background: #f8f9fa; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 8px;">
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('h1')" title="标题1">
+                                        <span style="font-weight: bold;">H1</span>
+                                    </button>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('h2')" title="标题2">
+                                        <span style="font-weight: bold;">H2</span>
+                                    </button>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('h3')" title="标题3">
+                                        <span style="font-weight: bold;">H3</span>
+                                    </button>
+                                    <div class="markdown-divider non-image-tool" style="width: 1px; height: 24px; background: #dee2e6; margin: 0 4px;"></div>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('bold')" title="粗体">
+                                        <span style="font-weight: bold;">B</span>
+                                    </button>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('italic')" title="斜体">
+                                        <span style="font-style: italic;">I</span>
+                                    </button>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('underline')" title="下划线">
+                                        <span style="text-decoration: underline;">U</span>
+                                    </button>
+                                    <div class="markdown-divider non-image-tool" style="width: 1px; height: 24px; background: #dee2e6; margin: 0 4px;"></div>
+                                    <button type="button" class="markdown-tool-btn image-tool" onclick="insertMarkdown('image')" title="插入图片">
+                                        🖼️
+                                    </button>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('code')" title="代码">
+                                        &lt;/&gt;
+                                    </button>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('quote')" title="引用">
+                                        ❝❞
+                                    </button>
+                                    <button type="button" class="markdown-tool-btn non-image-tool" onclick="insertMarkdown('link')" title="超链接">
+                                        🔗
+                                    </button>
+                                    <div class="markdown-divider" style="width: 1px; height: 24px; background: #dee2e6; margin: 0 4px;"></div>
+                                    <button type="button" class="markdown-tool-btn image-tool" onclick="showImageUploadModal()" title="上传图片" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                                        📤 上传图片
+                                    </button>
                                 </div>
-                                <textarea id="messageContent" class="form-input form-textarea" placeholder="请输入消息内容，支持Markdown格式...">
-# 这是支持markdown的文本
-
-## 功能特点
-- 支持 **粗体** 和 *斜体*
-- 支持 `代码块`
-- 支持链接 [点击这里](https://example.com)
-
-### 列表示例
-1. 第一项
-2. 第二项
-3. 第三项
-
-> 这是一个引用块</textarea>
-                                <div class="markdown-help">
-                                    支持的Markdown语法：**粗体**、*斜体*、`代码`、[链接](url)、# 标题、> 引用、- 列表等
+                                
+                                <div class="markdown-help" style="margin-top: 8px;">
+                                    💡 使用上方工具栏快速插入Markdown语法<br>
+                                    💡 上传图片工具点击后将打开内部上传工具，上传图片后复制任意图片地址，点击插入图片按钮，并粘贴地址即可<br>
+                                    💡 话题群模式下，注意图片最多9张，超过9张将无法发送
                                 </div>
                             </div>
                         </div>
@@ -1541,6 +1694,48 @@
                 </div>
             </div>
         </div>
+
+        <!-- 图片上传模态框 -->
+        <div class="modal" id="imageUploadModal">
+            <div class="modal-content" style="max-width: 500px; width: 90%;">
+                <div class="modal-header">
+                    <h3 class="modal-title">🖼️ 插入图片</h3>
+                    <button class="close-btn" onclick="closeModal('imageUploadModal')">&times;</button>
+                </div>
+                
+                <div style="margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%); border-left: 4px solid #667eea; border-radius: 8px; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);">
+                    <p style="margin: 0; color: #555; font-size: 14px; line-height: 1.8;">
+                        <span style="font-weight: 600; color: #667eea;">📤 上传工具已在新窗口打开</span><br>
+                        <span style="font-size: 13px;">上传完成后，复制图片地址并粘贴到下方输入框</span>
+                    </p>
+                </div>
+
+                <!-- 图片地址输入和操作区域 -->
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label class="form-label" style="display: flex; align-items: center; gap: 8px;">
+                            <span>🔗 图片地址</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="imageUrlInput" 
+                            class="form-input" 
+                            placeholder="请粘贴图片地址，例如：https://static0.xesimg.com/..."
+                            style="font-family: monospace; font-size: 13px;"
+                            autofocus>
+                    </div>
+
+                    <div class="button-row" style="gap: 10px;">
+                        <button class="button" onclick="insertImageToMessage()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex: 1;">
+                            ✅ 插入到消息
+                        </button>
+                        <button class="button button-secondary" onclick="closeModal('imageUploadModal')">
+                            取消
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -1557,6 +1752,7 @@
         let groupSendMode = 'single'; // 'single' 或 'multi'
         let selectedGroups = [];
         let selectedContacts = [];
+        let multiSelectGroupType = null; // 多选模式下限制的群组类型（null=未限制, 0=普通群, 201=话题群）
         let accessToken = null;
         let editingItemIndex = -1;
 
@@ -1625,6 +1821,12 @@
             // 初始化群聊模式
             updateRobotSelector();
             renderGroupsForSelection();
+            
+            // 初始化消息预览功能（确保无论何时进入页面都能实时预览）
+            setTimeout(() => {
+                setupMessageEditor('messageTitle', 'messageContent', 'renderedMarkdown');
+            }, 100);
+            
             console.log('✅ 群聊发送功能已初始化');
         }
 
@@ -1652,6 +1854,7 @@
                 renderRobotsList();
             } else if (tabName === 'groups') {
                 renderGroupsList();
+                renderFetchRobotSelector(); // 确保机器人选择器已渲染
             } else if (tabName === 'contacts') {
                 renderContactsList();
             }
@@ -2311,22 +2514,151 @@
 
         // 渲染群组列表
         function renderGroupsList() {
+            // 首先渲染机器人选择器
+            renderFetchRobotSelector();
+            
             const container = document.getElementById('groupsList');
             if (!container) return;
 
             if (appConfig.groups.length === 0) {
-                container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">暂无群组，点击上方按钮添加</p>';
+                container.innerHTML = `
+                    <div style="background: white; border-radius: 16px; padding: 60px 40px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04);">
+                        <div style="font-size: 64px; margin-bottom: 20px;">📭</div>
+                        <h3 style="color: #2c3e50; margin-bottom: 12px; font-size: 20px;">暂无群组</h3>
+                        <p style="color: #6c757d; margin-bottom: 24px; line-height: 1.6;">选择机器人后，点击"获取机器人所在群"按钮自动添加群组</p>
+                    </div>
+                `;
                 return;
             }
 
-            container.innerHTML = '';
+            // 获取选中的机器人
+            const robotSelector = document.getElementById('fetchRobotSelector');
+            const selectedRobotId = robotSelector ? robotSelector.value : '';
+            const selectedRobot = selectedRobotId ? appConfig.robots.find(r => r.id === selectedRobotId) : null;
             
-            appConfig.groups.forEach((group, index) => {
+            // 获取群组类型筛选条件
+            const filterSelect = document.getElementById('groupTypeFilter');
+            const filterValue = filterSelect ? filterSelect.value : 'all';
+            
+            // 根据筛选条件过滤群组
+            let filteredGroups = appConfig.groups;
+            
+            // 先根据机器人过滤
+            if (selectedRobot) {
+                filteredGroups = filteredGroups.filter(group => {
+                    // 如果群组有 supportedRobots 字段，检查是否包含当前机器人
+                    if (group.supportedRobots && Array.isArray(group.supportedRobots)) {
+                        return group.supportedRobots.includes(selectedRobot.name);
+                    }
+                    // 如果没有 supportedRobots 字段，显示所有群组（兼容旧数据）
+                    return true;
+                });
+            }
+            
+            // 再根据群组类型过滤
+            if (filterValue !== 'all') {
+                const filterType = parseInt(filterValue);
+                // 同时匹配数字和字符串类型
+                filteredGroups = filteredGroups.filter(group => {
+                    const groupType = typeof group.groupType === 'string' ? parseInt(group.groupType) : group.groupType;
+                    return groupType === filterType;
+                });
+            }
+            
+            // 显示筛选后的数量
+            if (filteredGroups.length === 0) {
+                const filterEmoji = filterValue === '0' ? '💬' : filterValue === '201' ? '💭' : '📋';
+                const filterText = filterValue === '0' ? '普通群' : filterValue === '201' ? '话题群' : '群组';
+                const robotText = selectedRobot ? `机器人"${selectedRobot.name}"的` : '';
+                container.innerHTML = `
+                    <div style="background: white; border-radius: 16px; padding: 50px 40px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04);">
+                        <div style="font-size: 56px; margin-bottom: 16px;">${filterEmoji}</div>
+                        <h3 style="color: #2c3e50; margin-bottom: 8px; font-size: 18px;">暂无${robotText}${filterText}</h3>
+                        <p style="color: #95a5a6; font-size: 14px;">请尝试选择其他筛选条件或获取群组</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 计算统计信息（基于当前机器人过滤后的群组）
+            let baseGroups = appConfig.groups;
+            if (selectedRobot) {
+                baseGroups = appConfig.groups.filter(group => {
+                    if (group.supportedRobots && Array.isArray(group.supportedRobots)) {
+                        return group.supportedRobots.includes(selectedRobot.name);
+                    }
+                    return true;
+                });
+            }
+            
+            const totalCount = baseGroups.length;
+            const normalCount = baseGroups.filter(g => g.groupType === 0).length;
+            const topicCount = baseGroups.filter(g => g.groupType === 201).length;
+            
+            // 构建标题（如果选择了机器人则显示机器人名称）
+            const titleHtml = selectedRobot ? `
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 15px 20px; margin-bottom: 15px; color: white; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 20px;">🤖</span>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 600;">机器人: ${selectedRobot.name}</div>
+                            <div style="font-size: 12px; opacity: 0.9;">正在查看该机器人的群组列表</div>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+            
+            const statsHtml = `
+                ${titleHtml}
+                <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; gap: 30px; justify-content: space-around;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 28px; font-weight: 700; color: #667eea; margin-bottom: 4px;">${totalCount}</div>
+                        <div style="font-size: 13px; color: #6c757d;">总群组数</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 28px; font-weight: 700; color: #667eea; margin-bottom: 4px;">${normalCount}</div>
+                        <div style="font-size: 13px; color: #6c757d;">💬 普通群</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 28px; font-weight: 700; color: #f5576c; margin-bottom: 4px;">${topicCount}</div>
+                        <div style="font-size: 13px; color: #6c757d;">💭 话题群</div>
+                    </div>
+                    ${filterValue !== 'all' ? `
+                    <div style="text-align: center;">
+                        <div style="font-size: 28px; font-weight: 700; color: #17a2b8; margin-bottom: 4px;">${filteredGroups.length}</div>
+                        <div style="font-size: 13px; color: #6c757d;">当前显示</div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            container.innerHTML = statsHtml;
+            
+            filteredGroups.forEach((group, index) => {
+                // 找到原始索引
+                const originalIndex = appConfig.groups.indexOf(group);
                 const groupDiv = document.createElement('div');
                 groupDiv.className = 'contact-item';
+                
+                // 生成群组类型标签
+                let groupTypeLabel = '';
+                console.log('🔍 群组类型检查:', { name: group.name, groupType: group.groupType, typeOf: typeof group.groupType });
+                
+                if (group.groupType === 201 || group.groupType === '201') {
+                    groupTypeLabel = '<span class="group-type-badge topic-group">话题群</span>';
+                } else if (group.groupType === 0 || group.groupType === '0') {
+                    groupTypeLabel = '<span class="group-type-badge normal-group">普通群</span>';
+                } else if (group.groupType !== undefined && group.groupType !== null) {
+                    // 如果有其他类型值，显示原始值
+                    groupTypeLabel = `<span class="group-type-badge" style="background: #6c757d; color: white;">类型${group.groupType}</span>`;
+                }
+                
                 groupDiv.innerHTML = `
                     <div class="contact-info">
-                        <div class="contact-name">${group.name}</div>
+                        <div class="contact-name">
+                            ${group.name}
+                            ${groupTypeLabel}
+                        </div>
                         <div class="contact-id">群ID: ${group.id}</div>
                         ${group.supportedRobots && group.supportedRobots.length > 0 ? 
                             `<div class="contact-id">支持机器人: ${group.supportedRobots.join(', ')}</div>` : 
@@ -2344,15 +2676,15 @@
                 const editBtn = groupDiv.querySelector('.btn-edit');
                 const deleteBtn = groupDiv.querySelector('.btn-delete');
                 
-                console.log(`🔧 为群组 ${index} 添加按钮事件:`, { editBtn, deleteBtn });
+                console.log(`🔧 为群组 ${originalIndex} 添加按钮事件:`, { editBtn, deleteBtn });
                 
                 if (editBtn) {
                     // 使用多种方式绑定事件
                     const editHandler = (e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        console.log('🔧 编辑群组点击:', index, group.name);
-                        editGroup(index);
+                        console.log('🔧 编辑群组点击:', originalIndex, group.name);
+                        editGroup(originalIndex);
                     };
                     
                     editBtn.onclick = editHandler;
@@ -2382,8 +2714,8 @@
                     const deleteHandler = (e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        console.log('🔧 删除群组点击:', index, group.name);
-                        deleteGroup(index);
+                        console.log('🔧 删除群组点击:', originalIndex, group.name);
+                        deleteGroup(originalIndex);
                     };
                     
                     deleteBtn.onclick = deleteHandler;
@@ -2731,6 +3063,10 @@
             const name = document.getElementById('editGroupName').value.trim();
             const id = document.getElementById('editGroupId').value.trim();
             const description = document.getElementById('editGroupDesc').value.trim();
+            
+            // 获取群组类型
+            const groupTypeSelect = document.getElementById('editGroupType');
+            const groupType = groupTypeSelect ? parseInt(groupTypeSelect.value) : (appConfig.groups[window.editingItemIndex].groupType || 0);
 
             if (!name || !id) {
                 showMessage('请填写群组名称和ID', 'error');
@@ -2749,7 +3085,8 @@
 
             appConfig.groups[window.editingItemIndex] = { 
                 name, 
-                id, 
+                id,
+                groupType,
                 supportedRobots, 
                 description 
             };
@@ -2769,6 +3106,209 @@
                 saveConfig();
                 renderGroupsList();
                 showMessage('群组删除成功', 'success');
+            }
+        }
+
+        // 渲染获取机器人群组的机器人选择器
+        function renderFetchRobotSelector() {
+            const selector = document.getElementById('fetchRobotSelector');
+            if (!selector) return;
+            
+            // 保存当前用户选择的值
+            const currentSelectedValue = selector.value;
+            
+            if (appConfig.robots.length === 0) {
+                selector.innerHTML = '<option value="">请先添加机器人</option>';
+                selector.disabled = true;
+                return;
+            }
+            
+            selector.disabled = false;
+            selector.innerHTML = '<option value="">-- 选择机器人 --</option>' + 
+                appConfig.robots.map(robot => 
+                    `<option value="${robot.id}">${robot.name}</option>`
+                ).join('');
+            
+            // 优先恢复用户之前的选择
+            if (currentSelectedValue && appConfig.robots.some(r => r.id === currentSelectedValue)) {
+                selector.value = currentSelectedValue;
+            } else if (appConfig.selectedRobotId) {
+                // 如果没有之前的选择，使用全局选中的机器人
+                selector.value = appConfig.selectedRobotId;
+            }
+        }
+
+        // 获取机器人所在群
+        async function fetchRobotGroups() {
+            // 从下拉框获取选中的机器人
+            const selector = document.getElementById('fetchRobotSelector');
+            const selectedRobotId = selector ? selector.value : null;
+            
+            if (!selectedRobotId) {
+                showMessage('请先选择一个机器人', 'error');
+                return;
+            }
+            
+            const currentRobot = appConfig.robots.find(r => r.id === selectedRobotId);
+            if (!currentRobot) {
+                showMessage('未找到选中的机器人', 'error');
+                return;
+            }
+
+            // 显示加载状态
+            showMessage('正在获取机器人所在群组...', 'info');
+            
+            try {
+                // 临时保存原来的选中机器人ID
+                const originalRobotId = appConfig.selectedRobotId;
+                
+                // 临时设置选中的机器人，以便 getAccessToken 使用正确的机器人
+                appConfig.selectedRobotId = currentRobot.id;
+                
+                // 获取access_token
+                const accessToken = await getAccessToken();
+                
+                // 立即恢复原来的选中状态
+                appConfig.selectedRobotId = originalRobotId;
+                
+                console.log('🔑 获取到 access_token:', accessToken ? '成功' : '失败');
+                console.log('🔗 API URL:', `${currentRobot.host}/openapi/v2/dify/robot/groups`);
+                
+                // 调用API获取群组列表
+                const url = `${currentRobot.host}/openapi/v2/dify/robot/groups?access_token=${accessToken}`;
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                // 打印完整的返回数据以便调试
+                console.log('🔍 API返回的完整数据:', result);
+                console.log('🔍 result.obj 类型:', typeof result.obj);
+                console.log('🔍 result.obj 是否为数组:', Array.isArray(result.obj));
+                
+                if (result.code === 200 && result.obj) {
+                    let fetchedGroups = [];
+                    
+                    // 处理不同的数据结构
+                    if (Array.isArray(result.obj)) {
+                        // 如果 result.obj 直接是数组
+                        fetchedGroups = result.obj;
+                    } else if (result.obj.groups && Array.isArray(result.obj.groups)) {
+                        // 如果数据在 result.obj.groups 中
+                        fetchedGroups = result.obj.groups;
+                    } else if (typeof result.obj === 'object') {
+                        // 如果是单个对象，转换为数组
+                        fetchedGroups = [result.obj];
+                    }
+                    
+                    console.log('🔍 处理后的群组数据:', fetchedGroups);
+                    console.log('🔍 群组数量:', fetchedGroups.length);
+                    
+                    if (fetchedGroups.length === 0) {
+                        showMessage('该机器人没有加入任何群组', 'info');
+                        return;
+                    }
+                    
+                    // 统计添加和跳过的数量
+                    let addedCount = 0;
+                    let skippedCount = 0;
+                    
+                    // 遍历获取到的群组，添加到配置中
+                    fetchedGroups.forEach((fetchedGroup, index) => {
+                        console.log(`🔍 处理第 ${index + 1} 个群组:`, fetchedGroup);
+                        
+                        // 获取群组ID和名称，兼容不同的字段名
+                        // 注意：group_tid 是主要的群ID字段
+                        const groupId = fetchedGroup.group_tid || fetchedGroup.group_id || fetchedGroup.groupId || fetchedGroup.id;
+                        const groupName = fetchedGroup.group_name || fetchedGroup.groupName || fetchedGroup.name || `群组 ${groupId}`;
+                        const groupOwner = fetchedGroup.group_owner || fetchedGroup.groupOwner || fetchedGroup.owner || '未知';
+                        // 使用 ?? 运算符或者显式检查，避免 0 被当作 falsy
+                        const groupType = fetchedGroup.group_type !== undefined && fetchedGroup.group_type !== null 
+                            ? fetchedGroup.group_type 
+                            : (fetchedGroup.groupType !== undefined && fetchedGroup.groupType !== null 
+                                ? fetchedGroup.groupType 
+                                : fetchedGroup.type);
+                        
+                        console.log(`  - 群组ID: ${groupId}`);
+                        console.log(`  - 群组名称: ${groupName}`);
+                        console.log(`  - 群主: ${groupOwner}`);
+                        console.log(`  - 群组类型: ${groupType}`);
+                        
+                        if (!groupId) {
+                            console.error('❌ 群组ID为空，跳过该群组:', fetchedGroup);
+                            return;
+                        }
+                        
+                        // 检查群组是否已存在
+                        const exists = appConfig.groups.some(g => g.id === groupId);
+                        
+                        if (!exists) {
+                            // 添加新群组
+                            // 群组类型说明：0=普通群, 201=话题群
+                            // 确保 groupType 是数字类型
+                            const numericGroupType = typeof groupType === 'string' ? parseInt(groupType) : groupType;
+                            const groupTypeText = numericGroupType === 201 ? '话题群' : numericGroupType === 0 ? '普通群' : `类型${numericGroupType}`;
+                            
+                            const newGroup = {
+                                name: groupName,
+                                id: groupId,
+                                groupType: numericGroupType, // 保存为数字类型
+                                supportedRobots: [currentRobot.name], // 标记为当前机器人支持
+                                description: `${groupTypeText} | 群主: ${groupOwner}`
+                            };
+                            console.log('✅ 添加新群组:', newGroup);
+                            appConfig.groups.push(newGroup);
+                            addedCount++;
+                        } else {
+                            // 群组已存在，更新其支持的机器人列表
+                            const existingGroup = appConfig.groups.find(g => g.id === groupId);
+                            if (existingGroup) {
+                                if (!existingGroup.supportedRobots) {
+                                    existingGroup.supportedRobots = [];
+                                }
+                                // 如果当前机器人不在支持列表中，添加进去
+                                if (!existingGroup.supportedRobots.includes(currentRobot.name)) {
+                                    existingGroup.supportedRobots.push(currentRobot.name);
+                                    console.log(`✅ 群组 ${groupName} 已存在，添加机器人支持`);
+                                }
+                            }
+                            skippedCount++;
+                        }
+                    });
+                    
+                    // 保存配置并刷新列表
+                    saveConfig();
+                    renderGroupsList();
+                    
+                    console.log('📊 统计结果:');
+                    console.log(`  - 新增群组: ${addedCount} 个`);
+                    console.log(`  - 已存在群组: ${skippedCount} 个`);
+                    console.log(`  - 总群组数: ${appConfig.groups.length} 个`);
+                    
+                    // 显示结果消息
+                    if (addedCount > 0 && skippedCount > 0) {
+                        showMessage(`✅ 成功添加 ${addedCount} 个新群组，${skippedCount} 个群组已存在`, 'success');
+                    } else if (addedCount > 0) {
+                        showMessage(`✅ 成功添加 ${addedCount} 个群组`, 'success');
+                    } else {
+                        showMessage(`ℹ️ 所有群组已存在，无需添加`, 'info');
+                    }
+                } else {
+                    console.error('❌ API调用失败:', result);
+                    showMessage(`获取群组失败: ${result.msg || result.message || '未知错误'}`, 'error');
+                }
+            } catch (error) {
+                console.error('❌ 获取机器人所在群异常:', error);
+                console.error('错误详情:', {
+                    message: error.message,
+                    stack: error.stack,
+                    robot: currentRobot.name
+                });
+                showMessage(`获取群组失败: ${error.message}`, 'error');
             }
         }
 
@@ -2960,6 +3500,13 @@
                         <input type="text" id="newGroupId" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; box-sizing: border-box;" placeholder="请输入群组ID">
                     </div>
                     <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 500; margin-bottom: 8px; color: #555;">群组类型</label>
+                        <select id="newGroupType" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; box-sizing: border-box;">
+                            <option value="0">普通群</option>
+                            <option value="201">话题群</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
                         <label style="display: block; font-weight: 500; margin-bottom: 8px; color: #555;">群组描述</label>
                         <input type="text" id="newGroupDesc" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; box-sizing: border-box;" placeholder="请输入群组描述">
                     </div>
@@ -3065,6 +3612,13 @@
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; font-weight: 500; margin-bottom: 8px; color: #555;">群组ID</label>
                         <input type="text" id="editGroupId" value="${group.id || ''}" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; box-sizing: border-box;" placeholder="请输入群组ID">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 500; margin-bottom: 8px; color: #555;">群组类型</label>
+                        <select id="editGroupType" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; box-sizing: border-box;">
+                            <option value="0" ${group.groupType === 0 ? 'selected' : ''}>普通群</option>
+                            <option value="201" ${group.groupType === 201 ? 'selected' : ''}>话题群</option>
+                        </select>
                     </div>
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; font-weight: 500; margin-bottom: 8px; color: #555;">群组描述</label>
@@ -3183,6 +3737,14 @@
                                 else if (input.placeholder.includes('群组描述')) formData.description = input.value.trim();
                             });
                             
+                            // 获取群组类型
+                            const groupTypeSelect = newModal.querySelector('#newGroupType');
+                            if (groupTypeSelect) {
+                                formData.groupType = parseInt(groupTypeSelect.value);
+                            } else {
+                                formData.groupType = 0; // 默认为普通群
+                            }
+                            
                             // 获取选中的机器人
                             const checkedBoxes = newModal.querySelectorAll('input[type="checkbox"]:checked');
                             const supportedRobots = Array.from(checkedBoxes).map(cb => {
@@ -3208,6 +3770,7 @@
                             appConfig.groups.push({ 
                                 name: formData.name, 
                                 id: formData.id, 
+                                groupType: formData.groupType,
                                 supportedRobots: formData.supportedRobots, 
                                 description: formData.description 
                             });
@@ -3545,13 +4108,42 @@
                 return;
             }
 
-            container.innerHTML = availableGroups.map(group => `
-                <div class="group-card" onclick="selectGroup('${group.id.replace(/'/g, '\\\'').replace(/"/g, '\\"')}', '${group.name.replace(/'/g, '\\\'').replace(/"/g, '\\"')}')">
-                    <div class="group-name">${group.name}</div>
-                    <div class="group-id">群ID: ${group.id}</div>
-                    <div class="checkbox-indicator">✓</div>
-                </div>
-            `).join('');
+            container.innerHTML = availableGroups.map(group => {
+                // 生成群组类型标签
+                let groupTypeLabel = '';
+                console.log('🔍 选择页面群组类型:', { name: group.name, groupType: group.groupType, typeOf: typeof group.groupType });
+                
+                if (group.groupType === 201 || group.groupType === '201') {
+                    groupTypeLabel = '<span class="group-type-badge topic-group" style="margin-left: 8px;">话题群</span>';
+                } else if (group.groupType === 0 || group.groupType === '0') {
+                    groupTypeLabel = '<span class="group-type-badge normal-group" style="margin-left: 8px;">普通群</span>';
+                } else if (group.groupType !== undefined && group.groupType !== null) {
+                    groupTypeLabel = `<span class="group-type-badge" style="margin-left: 8px; background: #6c757d; color: white;">类型${group.groupType}</span>`;
+                }
+                
+                // 检查是否应该禁用（多选模式下，类型不匹配的群组）
+                let disabledClass = '';
+                let disabledAttr = '';
+                if (groupSendMode === 'multi' && multiSelectGroupType !== null) {
+                    const groupTypeNum = typeof group.groupType === 'string' ? parseInt(group.groupType) : group.groupType;
+                    if (groupTypeNum !== multiSelectGroupType) {
+                        disabledClass = ' disabled';
+                        disabledAttr = ' onclick="return false;"';
+                    }
+                }
+                
+                // 检查是否已选中
+                const isSelected = selectedGroups.findIndex(g => g.id === group.id) >= 0;
+                const selectedClass = isSelected ? (groupSendMode === 'single' ? ' selected' : ' multi-selected') : '';
+                
+                return `
+                    <div class="group-card${selectedClass}${disabledClass}" ${disabledAttr ? disabledAttr : `onclick="selectGroup('${group.id.replace(/'/g, '\\\'').replace(/"/g, '\\"')}', '${group.name.replace(/'/g, '\\\'').replace(/"/g, '\\"')}')"`}>
+                        <div class="group-name">${groupTypeLabel}${group.name}</div>
+                        <div class="group-id">群ID: ${group.id}</div>
+                        <div class="checkbox-indicator">✓</div>
+                    </div>
+                `;
+            }).join('');
         }
 
         // 更新私聊机器人选择器
@@ -3780,9 +4372,13 @@
             
             // 清空选择
             selectedGroups = [];
+            multiSelectGroupType = null; // 重置多选类型限制
             document.querySelectorAll('#groupContainer .group-card').forEach(card => {
                 card.classList.remove('selected', 'multi-selected');
             });
+            
+            // 重新渲染群组列表以更新状态
+            renderGroupsForSelection();
             
             updateSelectedGroupsInfo();
             updateContinueButton();
@@ -3823,7 +4419,40 @@
                     c.classList.remove('selected');
                 });
                 card.classList.add('selected');
-                selectedGroups = [{id: groupId, name: groupName}];
+                
+                // 从appConfig中获取完整的群组信息（包括groupType）
+                const fullGroup = appConfig.groups.find(g => g.id === groupId);
+                
+                if (!fullGroup) {
+                    console.error('❌ 找不到群组信息:', { groupId, groupName });
+                }
+                
+                // 保留原始的 groupType，不要设置默认值
+                const groupType = fullGroup && fullGroup.groupType !== undefined 
+                    ? fullGroup.groupType 
+                    : undefined;
+                
+                if (groupType === undefined) {
+                    console.warn('⚠️ 群组缺少 groupType 信息:', { 
+                        id: groupId, 
+                        name: groupName,
+                        fullGroup: fullGroup 
+                    });
+                }
+                
+                selectedGroups = [{
+                    id: groupId, 
+                    name: groupName,
+                    groupType: groupType
+                }];
+                
+                console.log('✅ 单选群组:', {
+                    id: groupId,
+                    name: groupName,
+                    groupType: groupType,
+                    typeOf: typeof groupType,
+                    fullGroupData: fullGroup
+                });
             } else {
                 // 多选模式
                 const existingIndex = selectedGroups.findIndex(g => g.id === groupId);
@@ -3832,10 +4461,69 @@
                     // 取消选择
                     selectedGroups.splice(existingIndex, 1);
                     card.classList.remove('multi-selected');
+                    
+                    // 如果所有群组都取消选择了，重置类型限制
+                    if (selectedGroups.length === 0) {
+                        multiSelectGroupType = null;
+                        console.log('🔄 重置多选类型限制');
+                        renderGroupsForSelection(); // 重新渲染以移除禁用状态
+                    }
                 } else {
-                    // 添加选择
-                    selectedGroups.push({id: groupId, name: groupName});
-                    card.classList.add('multi-selected');
+                    // 添加选择 - 从appConfig中获取完整的群组信息
+                    const fullGroup = appConfig.groups.find(g => g.id === groupId);
+                    
+                    // 保留原始的 groupType，不要设置默认值
+                    const groupType = fullGroup && fullGroup.groupType !== undefined 
+                        ? fullGroup.groupType 
+                        : undefined;
+                    
+                    if (groupType === undefined) {
+                        console.warn('⚠️ 群组缺少 groupType 信息:', { 
+                            id: groupId, 
+                            name: groupName,
+                            fullGroup: fullGroup 
+                        });
+                    }
+                    
+                    // 转换为数字类型以便比较
+                    const groupTypeNum = typeof groupType === 'string' ? parseInt(groupType) : groupType;
+                    
+                    // 检查类型限制
+                    if (multiSelectGroupType !== null && multiSelectGroupType !== groupTypeNum) {
+                        const currentTypeName = multiSelectGroupType === 201 ? '话题群' : '普通群';
+                        const targetTypeName = groupTypeNum === 201 ? '话题群' : '普通群';
+                        showMessage(`多群发送时只能选择同一类型的群组！\n当前已选择：${currentTypeName}\n不能添加：${targetTypeName}`, 'error');
+                        return;
+                    }
+                    
+                    // 先添加到选中列表
+                    const groupData = {
+                        id: groupId, 
+                        name: groupName,
+                        groupType: groupType
+                    };
+                    selectedGroups.push(groupData);
+                    
+                    // 如果是第一个选择，设置类型限制并重新渲染
+                    if (selectedGroups.length === 1) {
+                        multiSelectGroupType = groupTypeNum;
+                        const typeName = groupTypeNum === 201 ? '话题群' : (groupTypeNum === 0 ? '普通群' : '未知类型');
+                        console.log(`🎯 设置多选类型限制: ${typeName} (${groupTypeNum})`);
+                        renderGroupsForSelection(); // 重新渲染以更新禁用状态（此时selectedGroups已有数据，会正确显示选中状态）
+                    } else {
+                        // 非第一个选择，只需添加选中样式
+                        card.classList.add('multi-selected');
+                    }
+                    
+                    console.log('✅ 添加群组到多选列表:', {
+                        id: groupId,
+                        name: groupName,
+                        groupType: groupData.groupType,
+                        typeOf: typeof groupData.groupType,
+                        fullGroupData: fullGroup,
+                        totalSelected: selectedGroups.length,
+                        typeRestriction: multiSelectGroupType
+                    });
                 }
             }
             
@@ -3851,7 +4539,19 @@
             
             if (groupSendMode === 'multi' && selectedGroups.length > 0) {
                 info.classList.add('show');
-                list.textContent = selectedGroups.map(g => g.name).join('、');
+                
+                // 生成群组列表，并显示类型提示
+                let content = selectedGroups.map(g => g.name).join('、');
+                
+                // 添加类型提示
+                if (multiSelectGroupType !== null) {
+                    const typeText = multiSelectGroupType === 201 ? '话题群' : '普通群';
+                    const typeBadgeClass = multiSelectGroupType === 201 ? 'topic-group' : 'normal-group';
+                    content = `<span class="group-type-badge ${typeBadgeClass}" style="margin-right: 8px; font-size: 12px; padding: 3px 8px;">${typeText}</span>` + content;
+                    content += `<div style="margin-top: 8px; font-size: 12px; color: #6c757d;">💡 当前只能选择${typeText}类型的群组</div>`;
+                }
+                
+                list.innerHTML = content;
             } else {
                 info.classList.remove('show');
             }
@@ -3888,10 +4588,50 @@
             document.getElementById('step2').classList.add('active');
             document.getElementById('backButton').style.display = 'block';
             
+            // 检测是否为话题群（只在单选模式下检测）
+            let isTopicGroupMode = false;
+            if (groupSendMode === 'single' && selectedGroups.length > 0) {
+                const groupTypeNum = typeof selectedGroups[0].groupType === 'string' 
+                    ? parseInt(selectedGroups[0].groupType) 
+                    : selectedGroups[0].groupType;
+                isTopicGroupMode = groupTypeNum === 201;
+                
+                console.log('📮 编辑器模式检测:', {
+                    groupName: selectedGroups[0].name,
+                    groupType: selectedGroups[0].groupType,
+                    isTopicGroup: isTopicGroupMode
+                });
+            }
+            
+            // 根据群组类型调整UI
+            const messageTitleGroup = document.getElementById('messageTitleGroup');
+            const nonImageTools = document.querySelectorAll('.non-image-tool');
+            
+            if (isTopicGroupMode) {
+                // 话题群模式：隐藏标题和非图片工具
+                if (messageTitleGroup) {
+                    messageTitleGroup.style.display = 'none';
+                }
+                nonImageTools.forEach(tool => {
+                    tool.style.display = 'none';
+                });
+                console.log('✅ 话题群模式：已隐藏消息标题和非图片工具');
+            } else {
+                // 普通群模式：显示所有元素
+                if (messageTitleGroup) {
+                    messageTitleGroup.style.display = 'block';
+                }
+                nonImageTools.forEach(tool => {
+                    tool.style.display = '';
+                });
+                console.log('✅ 普通群模式：显示所有工具');
+            }
+            
             // 更新页面标题
             if (groupSendMode === 'single') {
                 document.getElementById('headerTitle').textContent = selectedGroups[0].name;
-                document.getElementById('headerSubtitle').textContent = `正在编辑发送到 ${selectedGroups[0].name} 的消息`;
+                const groupTypeText = isTopicGroupMode ? '话题群' : '普通群';
+                document.getElementById('headerSubtitle').textContent = `正在编辑发送到 ${selectedGroups[0].name} 的消息 (${groupTypeText})`;
             } else {
                 document.getElementById('headerTitle').textContent = '多群发送';
                 document.getElementById('headerSubtitle').textContent = `正在编辑发送到 ${selectedGroups.length} 个群组的消息`;
@@ -3977,7 +4717,8 @@
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                 .replace(/\*(.*?)\*/g, '<em>$1</em>')
                 .replace(/`(.*?)`/g, '<code>$1</code>')
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+                .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="max-width: 100%; border-radius: 8px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">') // 图片
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>') // 链接
                 .replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>')
                 .replace(/^\d+\. (.*$)/gim, '<li>$1</li>')
                 .replace(/^- (.*$)/gim, '<li>$1</li>')
@@ -3989,6 +4730,197 @@
             });
             
             previewEl.innerHTML = `<h4>${title}</h4><div>${html}</div>`;
+        }
+
+        // ============== 图片上传功能 ==============
+
+        // 打开图片上传工具（直接打开新窗口，不显示模态框）
+        function showImageUploadModal() {
+            // 直接打开上传工具（新窗口）
+            const uploadUrl = 'https://fedata.xesv5.com/?new#/tools/uploader';
+            const uploadWindow = window.open(uploadUrl, '_blank', 'width=1200,height=800');
+            
+            if (uploadWindow) {
+                showMessage('上传工具已在新窗口打开，上传完成后可使用"图片"按钮插入图片链接', 'success');
+            } else {
+                showMessage('无法打开新窗口，请检查浏览器弹窗设置', 'error');
+            }
+        }
+
+        // 插入图片到消息内容
+        function insertImageToMessage() {
+            const imageUrl = document.getElementById('imageUrlInput').value.trim();
+            
+            if (!imageUrl) {
+                showMessage('请先输入图片地址', 'error');
+                return;
+            }
+
+            // 验证是否是有效的URL
+            try {
+                new URL(imageUrl);
+            } catch (e) {
+                showMessage('请输入有效的图片地址', 'error');
+                return;
+            }
+
+            // 获取消息内容输入框
+            const contentEl = document.getElementById('messageContent');
+            if (!contentEl) {
+                showMessage('找不到消息内容输入框', 'error');
+                return;
+            }
+
+            // 构建Markdown图片语法（使用默认描述"图片"）
+            const markdownImage = `![图片](${imageUrl})`;
+            
+            // 在当前光标位置插入，如果没有光标位置则追加到末尾
+            const cursorPos = contentEl.selectionStart;
+            const textBefore = contentEl.value.substring(0, cursorPos);
+            const textAfter = contentEl.value.substring(cursorPos);
+            
+            // 插入图片，前后加换行确保格式正确
+            const needsNewlineBefore = textBefore && !textBefore.endsWith('\n');
+            const needsNewlineAfter = textAfter && !textAfter.startsWith('\n');
+            
+            contentEl.value = textBefore + 
+                (needsNewlineBefore ? '\n' : '') + 
+                markdownImage + 
+                (needsNewlineAfter ? '\n' : '') + 
+                textAfter;
+
+            // 触发输入事件以更新预览
+            contentEl.dispatchEvent(new Event('input'));
+
+            // 关闭模态框
+            closeModal('imageUploadModal');
+            
+            showMessage('图片已插入到消息内容', 'success');
+        }
+
+        // 插入Markdown语法
+        function insertMarkdown(type) {
+            const contentEl = document.getElementById('messageContent');
+            if (!contentEl) return;
+
+            // 获取当前选中的文本
+            const selectionStart = contentEl.selectionStart;
+            const selectionEnd = contentEl.selectionEnd;
+            const selectedText = contentEl.value.substring(selectionStart, selectionEnd);
+            const textBefore = contentEl.value.substring(0, selectionStart);
+            const textAfter = contentEl.value.substring(selectionEnd);
+
+            let insertText = '';
+            let selectStart = 0;
+            let selectEnd = 0;
+
+            // 处理选中文字后应用样式的情况（粗体、斜体、下划线）
+            if (selectedText && (type === 'bold' || type === 'italic' || type === 'underline')) {
+                switch(type) {
+                    case 'bold':
+                        insertText = `**${selectedText}**`;
+                        selectStart = selectionStart;
+                        selectEnd = selectionStart + insertText.length;
+                        break;
+                    case 'italic':
+                        insertText = `*${selectedText}*`;
+                        selectStart = selectionStart;
+                        selectEnd = selectionStart + insertText.length;
+                        break;
+                    case 'underline':
+                        insertText = `<u>${selectedText}</u>`;
+                        selectStart = selectionStart;
+                        selectEnd = selectionStart + insertText.length;
+                        break;
+                }
+                
+                contentEl.value = textBefore + insertText + textAfter;
+                contentEl.focus();
+                contentEl.setSelectionRange(selectStart, selectEnd);
+                contentEl.dispatchEvent(new Event('input'));
+                return;
+            }
+
+            // 没有选中文字时的处理
+            switch(type) {
+                case 'h1':
+                    insertText = '\n# 标题1\n';
+                    selectStart = selectionStart + (textBefore && !textBefore.endsWith('\n') ? 1 : 0) + 3;
+                    selectEnd = selectStart + 3;
+                    break;
+                case 'h2':
+                    insertText = '\n## 标题2\n';
+                    selectStart = selectionStart + (textBefore && !textBefore.endsWith('\n') ? 1 : 0) + 4;
+                    selectEnd = selectStart + 3;
+                    break;
+                case 'h3':
+                    insertText = '\n### 标题3\n';
+                    selectStart = selectionStart + (textBefore && !textBefore.endsWith('\n') ? 1 : 0) + 5;
+                    selectEnd = selectStart + 3;
+                    break;
+                case 'bold':
+                    insertText = '**粗体文字**';
+                    selectStart = selectionStart + 2;
+                    selectEnd = selectStart + 4;
+                    break;
+                case 'italic':
+                    insertText = '*斜体文字*';
+                    selectStart = selectionStart + 1;
+                    selectEnd = selectStart + 4;
+                    break;
+                case 'underline':
+                    insertText = '<u>下划线文字</u>';
+                    selectStart = selectionStart + 3;
+                    selectEnd = selectStart + 5;
+                    break;
+                case 'image':
+                    insertText = '![图片描述](图片地址)';
+                    selectStart = selectionStart + 8; // 选中"图片地址"
+                    selectEnd = selectStart + 4;
+                    break;
+                case 'code':
+                    insertText = '`代码`';
+                    selectStart = selectionStart + 1; // 选中"代码"
+                    selectEnd = selectStart + 2;
+                    break;
+                case 'quote':
+                    insertText = '\n> 引用内容\n';
+                    selectStart = selectionStart + (textBefore && !textBefore.endsWith('\n') ? 1 : 0) + 3;
+                    selectEnd = selectStart + 4; // 选中"引用内容"（4个字）
+                    break;
+                case 'link':
+                    insertText = '[链接文字](链接地址)';
+                    selectStart = selectionStart + 7; // 选中"链接地址"
+                    selectEnd = selectStart + 4;
+                    break;
+                default:
+                    return;
+            }
+
+            // 处理换行
+            if (insertText.startsWith('\n') && textBefore && !textBefore.endsWith('\n')) {
+                // 需要换行但前面没有换行符，保持原样
+            } else if (insertText.startsWith('\n') && (!textBefore || textBefore.endsWith('\n'))) {
+                // 前面已有换行或开头，去掉多余换行
+                insertText = insertText.substring(1);
+                selectStart--;
+                selectEnd--;
+            }
+
+            if (insertText.endsWith('\n') && textAfter && !textAfter.startsWith('\n')) {
+                // 需要换行但后面没有换行符，保持原样
+            } else if (insertText.endsWith('\n') && (!textAfter || textAfter.startsWith('\n'))) {
+                // 后面已有换行或结尾，去掉多余换行
+                insertText = insertText.substring(0, insertText.length - 1);
+            }
+
+            // 插入文本
+            contentEl.value = textBefore + insertText + textAfter;
+            contentEl.focus();
+            contentEl.setSelectionRange(selectStart, selectEnd);
+
+            // 触发输入事件以更新预览
+            contentEl.dispatchEvent(new Event('input'));
         }
 
         // ============== API调用功能 ==============
@@ -4015,14 +4947,59 @@
             }
         }
 
-        // 发送群消息
+        // 发送群消息（支持普通群和话题群）
         async function sendSingleGroupMessage(groupId, message, messageId) {
             const currentRobot = getCurrentRobot();
             if (!currentRobot) {
                 throw new Error('请先选择机器人');
             }
             
+            // 查找群组信息，判断是否为话题群
+            const targetGroup = selectedGroups.find(g => g.id === groupId);
+            
+            if (!targetGroup) {
+                console.error('❌ 找不到群组信息:', groupId);
+                throw new Error(`找不到群组 ${groupId} 的信息`);
+            }
+            
+            console.log('🔍 发送消息 - 群组详细信息:', {
+                groupId,
+                groupName: targetGroup.name,
+                groupType: targetGroup.groupType,
+                groupTypeType: typeof targetGroup.groupType,
+                groupTypeString: String(targetGroup.groupType),
+                rawGroup: JSON.stringify(targetGroup)
+            });
+            
+            // 判断是否为话题群（兼容数字和字符串）
+            const groupTypeNum = typeof targetGroup.groupType === 'string' 
+                ? parseInt(targetGroup.groupType) 
+                : targetGroup.groupType;
+            
+            const isTopicGroup = groupTypeNum === 201;
+            
+            console.log(`📮 群组类型判断:`, {
+                原始值: targetGroup.groupType,
+                转换后: groupTypeNum,
+                判断结果: isTopicGroup ? '话题群' : '普通群'
+            });
+            
             const accessToken = await getAccessToken();
+            
+            if (isTopicGroup) {
+                // 话题群发送逻辑
+                console.log('📤 使用话题群API发送:', `${currentRobot.host}/openapi/v2/squad/doc_send`);
+                return await sendTopicGroupMessage(groupId, message, accessToken);
+            } else {
+                // 普通群发送逻辑
+                console.log('📤 使用普通群API发送:', `${currentRobot.host}/group/message/send`);
+                return await sendNormalGroupMessage(groupId, message, messageId, accessToken);
+            }
+        }
+        
+        // 发送普通群消息
+        async function sendNormalGroupMessage(groupId, message, messageId, accessToken) {
+            const currentRobot = getCurrentRobot();
             const url = `${currentRobot.host}/group/message/send`;
             
             const formData = new URLSearchParams();
@@ -4044,6 +5021,75 @@
             
             if (!response.ok || result.code !== 200) {
                 throw new Error(result.msg || '发送失败');
+            }
+            
+            return result;
+        }
+        
+        // 发送话题群消息
+        async function sendTopicGroupMessage(groupId, message, accessToken) {
+            const currentRobot = getCurrentRobot();
+            const url = `${currentRobot.host}/openapi/v2/squad/doc_send?access_token=${accessToken}`;
+            
+            // 提取消息内容
+            const title = message.markdown?.title || '';
+            const content = message.markdown?.text || '';
+            
+            // 组合标题和内容（话题群使用纯文本）
+            let fullText = '';
+            if (title) {
+                fullText = `# ${title}\n\n${content}`;
+            } else {
+                fullText = content;
+            }
+            
+            // 提取图片URL（从Markdown内容中提取）
+            const imageUrls = [];
+            const imageRegex = /!\[([^\]]*)\]\(([^)]+)\)/g;
+            let match;
+            while ((match = imageRegex.exec(content)) !== null) {
+                imageUrls.push(match[2]); // match[2] 是图片URL
+            }
+            
+            // 构建话题群消息负载
+            const payload = {
+                group_id: groupId,
+                is_question: 0 // 默认不是问题
+            };
+            
+            // 添加文本内容（去除图片的Markdown语法）
+            if (fullText) {
+                // 移除图片语法，只保留文本
+                const textWithoutImages = fullText.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '').trim();
+                if (textWithoutImages) {
+                    payload.text = textWithoutImages;
+                }
+            }
+            
+            // 添加图片数组
+            if (imageUrls.length > 0) {
+                payload.image = imageUrls;
+            }
+            
+            // 验证至少有文本或图片
+            if (!payload.text && !payload.image) {
+                throw new Error('话题群消息至少需要包含文本或图片');
+            }
+            
+            console.log('📤 发送话题群消息:', payload);
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+            
+            const result = await response.json();
+            
+            if (response.status !== 200 || result.code !== 200) {
+                throw new Error(result.msg || result.message || '发送话题群消息失败');
             }
             
             return result;
@@ -4165,12 +5211,29 @@
                 for (let i = 0; i < selectedGroups.length; i++) {
                     const group = selectedGroups[i];
                     const messageId = `msg_${Date.now()}_${i}`;
+                    const groupType = group.groupType === 201 || group.groupType === '201' ? '话题群' : '普通群';
+                    
+                    // 更新进度提示
+                    if (loadingText) {
+                        loadingText.textContent = `正在发送到 ${group.name}（${groupType}）... (${i + 1}/${selectedGroups.length})`;
+                    }
                     
                     try {
                         await sendSingleGroupMessage(group.id, message, messageId);
-                        results.push({group: group.name, success: true, messageId});
+                        results.push({
+                            group: group.name, 
+                            success: true, 
+                            messageId,
+                            groupType: groupType
+                        });
+                        console.log(`✅ ${groupType} "${group.name}" 发送成功`);
                     } catch (error) {
-                        errors.push({group: group.name, error: error.message});
+                        errors.push({
+                            group: group.name, 
+                            error: error.message,
+                            groupType: groupType
+                        });
+                        console.error(`❌ ${groupType} "${group.name}" 发送失败:`, error.message);
                     }
                 }
                 
@@ -4178,18 +5241,27 @@
                 if (errors.length === 0) {
                     // 全部成功
                     if (groupSendMode === 'single') {
-                        showMessage(`消息发送成功！`, 'success');
+                        const groupInfo = results[0];
+                        showMessage(`✅ 消息已成功发送到${groupInfo.groupType}"${groupInfo.group}"`, 'success');
                     } else {
-                        showMessage(`消息已成功发送到 ${results.length} 个群组！`, 'success');
+                        const normalCount = results.filter(r => r.groupType === '普通群').length;
+                        const topicCount = results.filter(r => r.groupType === '话题群').length;
+                        let msg = `✅ 消息已成功发送到 ${results.length} 个群组！`;
+                        if (normalCount > 0 && topicCount > 0) {
+                            msg += ` (普通群: ${normalCount}, 话题群: ${topicCount})`;
+                        } else if (topicCount > 0) {
+                            msg += ` (全部为话题群)`;
+                        }
+                        showMessage(msg, 'success');
                     }
                 } else if (results.length === 0) {
                     // 全部失败
-                    showMessage(`发送失败：${errors.map(e => `${e.group}: ${e.error}`).join('; ')}`, 'error');
+                    showMessage(`❌ 发送失败：${errors.map(e => `${e.group}(${e.groupType}): ${e.error}`).join('; ')}`, 'error');
                 } else {
                     // 部分成功
-                    const successGroups = results.map(r => r.group).join('、');
-                    const failedGroups = errors.map(e => `${e.group}(${e.error})`).join('、');
-                    showMessage(`部分发送成功。成功：${successGroups}；失败：${failedGroups}`, 'error');
+                    const successGroups = results.map(r => `${r.group}(${r.groupType})`).join('、');
+                    const failedGroups = errors.map(e => `${e.group}(${e.groupType}, ${e.error})`).join('、');
+                    showMessage(`⚠️ 部分发送成功。\n✅ 成功：${successGroups}\n❌ 失败：${failedGroups}`, 'error');
                 }
                 
             } catch (error) {
@@ -4302,15 +5374,24 @@
 
         // 显示消息
         function showMessage(message, type) {
-            const elementId = type === 'success' ? 'successMessage' : 'errorMessage';
+            // 支持 success, error, info 三种类型
+            let elementId = 'errorMessage'; // 默认使用错误消息元素
+            
+            if (type === 'success') {
+                elementId = 'successMessage';
+            } else if (type === 'info') {
+                // info类型使用成功消息的样式，但可以区分
+                elementId = 'successMessage';
+            }
+            
             const element = document.getElementById(elementId);
             
             if (element) {
-            element.textContent = message;
-            element.style.display = 'block';
-            setTimeout(() => {
-                element.style.display = 'none';
-            }, 5000);
+                element.textContent = message;
+                element.style.display = 'block';
+                setTimeout(() => {
+                    element.style.display = 'none';
+                }, 5000);
             }
         }
 
